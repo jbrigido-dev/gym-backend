@@ -7,6 +7,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -18,8 +19,10 @@ public class Attendance {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private Partner idPartner;
-    private User idUser;
+    @ManyToOne
+    private Partner partner;
+    @ManyToOne
+    private User user;
     @Column(nullable = false)
     private LocalDateTime checktime;
 

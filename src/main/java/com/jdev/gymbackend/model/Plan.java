@@ -18,13 +18,9 @@ public class Plan {
     private Long id;
     @Column(length = 20, nullable = false)
     private String description;
-    @Column(nullable = false)
     private Integer durationInDays;
-    @Column(nullable = false)
     private Integer durationInMonths;
-    @Column(nullable = false)
     private Integer durationInWeeks;
-    @Column(nullable = false)
     private Integer durationInYears;
     @Column(nullable = false)
     private Float price;

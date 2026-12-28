@@ -2,6 +2,7 @@ package com.jdev.gymbackend.model;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -10,6 +11,9 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -31,12 +35,20 @@ public class Partner {
     private LocalDate birthday;
     @Column(length = 100)
     private String email;
+    @Column(nullable = false)
     @Enumerated(EnumType.STRING)
     private Gender gender;
     @Column(nullable = false)
     private LocalDateTime createdAt;
-    @Column(nullable = false)
-    private User created_by;
+    @OneToOne
+    @JoinColumn(nullable = false)
+    private User createdBy;
+
+    @OneToMany(mappedBy = "partner")
+    private List<Attendance> listAttendances;
+
+    @OneToMany(mappedBy = "partner")
+    private List<Membership> listMemberships;
 
     public enum Gender {
         MALE, FEMALE

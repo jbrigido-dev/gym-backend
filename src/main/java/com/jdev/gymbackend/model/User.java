@@ -2,12 +2,14 @@ package com.jdev.gymbackend.model;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -34,9 +36,12 @@ public class User {
     @Column(nullable = false)
     private LocalDateTime createdAt;
     @Column(nullable = false)
-    private LocalDate created_at_time;
+    private LocalDate createdAtTime;
     @Column(nullable = false)
     private Boolean isActive;
     @Column(nullable = false)
     private Boolean isBlocked;
+
+    @OneToMany(mappedBy = "user")
+    private List<Attendance> listAttendances;
 }

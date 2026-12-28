@@ -7,6 +7,9 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToOne;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -19,13 +22,16 @@ public class Cancellation {
     private Long id;
     @Column(length = 10, nullable = false)
     private String description;
-    @Column(nullable = false)
+    @ManyToOne
+    @JoinColumn(nullable = false)
     private User authorizedBy;
-    @Column(nullable = false)
+    @ManyToOne
+    @JoinColumn(nullable = false)
     private User createdBy;
     @Column(nullable = false)
     private LocalDate createdAt;
-    @Column(nullable = false)
-    private Membership idMembership;
+    @OneToOne
+    @JoinColumn(nullable = false)
+    private Membership membership;
 
 }
