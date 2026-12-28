@@ -1,5 +1,7 @@
 package com.jdev.gymbackend.model;
 
+import java.time.LocalDateTime;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -16,9 +18,9 @@ public class Attendance {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @Column(nullable = false)
     private Partner idPartner;
-    @Column(nullable = false)
     private User idUser;
+    @Column(nullable = false)
+    private LocalDateTime checktime;
 
 }
